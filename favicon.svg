@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fe315d"/>
+      <stop offset="50%" stop-color="#fb5e34"/>
+      <stop offset="100%" stop-color="#fdae32"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="20" y1="20" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e1e2e"/>
+      <stop offset="100%" stop-color="#282c34"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect x="12" y="12" width="104" height="104" rx="20" fill="url(#inner)"/>
+  <!-- J -->
+  <path d="M50 38 C50 38, 50 82, 50 86 C50 94, 56 98, 64 98 C72 98, 76 94, 76 88 L76 84 L70 84 L70 86 C70 90, 68 92, 64 92 C60 92, 56 90, 56 86 L56 38 Z" fill="#abb2bf"/>
+  <!-- B -->
+  <path d="M82 38 L92 38 C100 38, 106 44, 106 52 C106 58, 102 62, 98 64 C102 66, 108 70, 108 78 C108 88, 100 94, 92 94 L82 94 Z M88 58 L90 58 C94 58, 96 56, 96 52 C96 48, 94 46, 90 46 L88 46 Z M88 88 L90 88 C94 88, 96 86, 96 82 C96 78, 94 76, 90 76 L88 76 Z" fill="#abb2bf" opacity="0.5"/>
+  <!-- Code brackets -->
+  <path d="M38 56 L28 64 L38 72" stroke="#61afef" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M90 56 L100 64 L90 72" stroke="#98c379" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <line x1="52" y1="48" x2="76" y2="80" stroke="#e5c07b" stroke-width="3" stroke-linecap="round"/>
+</svg>

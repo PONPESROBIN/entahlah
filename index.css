@@ -1,0 +1,289 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@custom-variant dark (&:is(.dark *));
+@theme inline { --font-mono: 'JetBrains Mono', monospace; --font-sans: 'JetBrains Mono', monospace; --radius: 0px; --color-background: var(--background); --color-foreground: var(--foreground); }
+
+:root {
+  --bg-void: #030108;
+  --bg-deep: #06020f;
+  --bg-panel: #0a0418;
+  --bg-surface: #0e0624;
+  --bg-elevated: #120830;
+  --neon-cyan: #00f5ff;
+  --neon-magenta: #ff00ff;
+  --neon-green: #39ff14;
+  --neon-red: #ff073a;
+  --neon-orange: #ff6a00;
+  --neon-yellow: #f5ff00;
+  --neon-blue: #4d4dff;
+  --neon-purple: #bf00ff;
+  --neon-pink: #ff1493;
+  --holo-1: rgba(0, 245, 255, 0.08);
+  --holo-2: rgba(255, 0, 255, 0.06);
+  --holo-3: rgba(57, 255, 20, 0.05);
+  --grid-color: rgba(0, 245, 255, 0.06);
+  --border-glow: rgba(0, 245, 255, 0.3);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: var(--font-mono);
+  background: var(--bg-void);
+  color: #c0c0ff;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+#root { width: 100vw; height: 100vh; overflow: hidden; }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--neon-cyan); border-radius: 2px; box-shadow: 0 0 6px var(--neon-cyan); }
+::selection { background: rgba(0, 245, 255, 0.3); }
+
+/* ═══════════════ GLITCH TEXT ═══════════════ */
+@keyframes glitch-1 {
+  0%, 100% { clip-path: inset(40% 0 61% 0); transform: translate(-2px, 2px); }
+  20% { clip-path: inset(92% 0 1% 0); transform: translate(1px, -1px); }
+  40% { clip-path: inset(43% 0 1% 0); transform: translate(-1px, 3px); }
+  60% { clip-path: inset(25% 0 58% 0); transform: translate(3px, 1px); }
+  80% { clip-path: inset(54% 0 7% 0); transform: translate(-3px, -2px); }
+}
+@keyframes glitch-2 {
+  0%, 100% { clip-path: inset(15% 0 65% 0); transform: translate(2px, -2px); }
+  20% { clip-path: inset(70% 0 15% 0); transform: translate(-1px, 2px); }
+  40% { clip-path: inset(5% 0 85% 0); transform: translate(1px, -1px); }
+  60% { clip-path: inset(80% 0 5% 0); transform: translate(-2px, 1px); }
+  80% { clip-path: inset(25% 0 60% 0); transform: translate(2px, -1px); }
+}
+
+.glitch {
+  position: relative;
+  animation: glitch-skew 4s infinite linear alternate-reverse;
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.glitch::before {
+  color: var(--neon-cyan);
+  animation: glitch-1 0.3s infinite linear alternate-reverse;
+  z-index: -1;
+}
+.glitch::after {
+  color: var(--neon-magenta);
+  animation: glitch-2 0.3s infinite linear alternate-reverse;
+  z-index: -1;
+}
+@keyframes glitch-skew {
+  0% { transform: skew(0deg); }
+  20% { transform: skew(-0.5deg); }
+  40% { transform: skew(0.5deg); }
+  60% { transform: skew(-0.3deg); }
+  80% { transform: skew(0.3deg); }
+  100% { transform: skew(0deg); }
+}
+
+/* ═══════════════ NEON GLOW ═══════════════ */
+.neon-border {
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 0 5px var(--neon-cyan), inset 0 0 5px rgba(0, 245, 255, 0.05);
+}
+.neon-border-magenta {
+  border: 1px solid rgba(255, 0, 255, 0.3);
+  box-shadow: 0 0 5px var(--neon-magenta), inset 0 0 5px rgba(255, 0, 255, 0.05);
+}
+.neon-border-green {
+  border: 1px solid rgba(57, 255, 20, 0.3);
+  box-shadow: 0 0 5px var(--neon-green), inset 0 0 5px rgba(57, 255, 20, 0.05);
+}
+.neon-text { text-shadow: 0 0 7px var(--neon-cyan), 0 0 10px var(--neon-cyan), 0 0 21px var(--neon-cyan); }
+.neon-text-magenta { text-shadow: 0 0 7px var(--neon-magenta), 0 0 10px var(--neon-magenta); }
+.neon-text-green { text-shadow: 0 0 7px var(--neon-green), 0 0 10px var(--neon-green); }
+.neon-text-red { text-shadow: 0 0 7px var(--neon-red), 0 0 10px var(--neon-red); }
+
+/* ═══════════════ HOLOGRAPHIC ═══════════════ */
+@keyframes holo-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.holo-panel {
+  background: linear-gradient(135deg, var(--holo-1), var(--holo-2), var(--holo-3), var(--holo-1));
+  background-size: 400% 400%;
+  animation: holo-shift 8s ease infinite;
+  border: 1px solid rgba(0, 245, 255, 0.15);
+}
+.holo-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ═══════════════ CYBER GRID ═══════════════ */
+.cyber-grid {
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+.cyber-grid-dense {
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ═══════════════ SCAN LINE ═══════════════ */
+@keyframes scanline {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+.scanline-overlay::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.4), rgba(255, 0, 255, 0.2), transparent);
+  animation: scanline 4s linear infinite;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ═══════════════ PARTICLE FIELD ═══════════════ */
+@keyframes float-particle {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  50% { transform: translateY(-30px) translateX(15px); }
+}
+
+/* ═══════════════ PULSE RING ═══════════════ */
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--neon-cyan);
+  border-radius: 50%;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* ═══════════════ DATA STREAM ═══════════════ */
+@keyframes data-flow {
+  0% { transform: translateY(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+/* ═══════════════ CIRCUIT PULSE ═══════════════ */
+@keyframes circuit-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ═══════════════ BORDER ANIMATION ═══════════════ */
+@keyframes border-flow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+.animated-border {
+  position: relative;
+}
+.animated-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta), var(--neon-green), var(--neon-cyan));
+  background-size: 200% 100%;
+  animation: border-flow 3s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ═══════════════ HEX PATTERN ═══════════════ */
+.hex-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%2300f5ff' fill-opacity='0.03'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ═══════════════ NOISE ═══════════════ */
+@keyframes noise {
+  0%, 100% { background-position: 0 0; }
+  10% { background-position: -5% -10%; }
+  20% { background-position: -15% 5%; }
+  30% { background-position: 7% -25%; }
+  40% { background-position: -5% 25%; }
+  50% { background-position: -15% 10%; }
+  60% { background-position: 15% 0%; }
+  70% { background-position: 0% 15%; }
+  80% { background-position: 3% 35%; }
+  90% { background-position: -10% 10%; }
+}
+.noise-overlay::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  animation: noise 8s steps(10) infinite;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* ═══════════════ TICKER ═══════════════ */
+@keyframes ticker-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.ticker-scroll { animation: ticker-scroll 25s linear infinite; }
+
+/* ═══════════════ BLINK ═══════════════ */
+@keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+.cursor-blink { animation: blink 1s step-end infinite; }
+
+/* ═══════════════ PULSE GLOW ═══════════════ */
+@keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 4px currentColor; } 50% { box-shadow: 0 0 15px currentColor, 0 0 30px currentColor; } }
+.pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+/* ═══════════════ WAVE BAR ═══════════════ */
+@keyframes wave-bar {
+  0%, 100% { height: 4px; }
+  50% { height: 16px; }
+}
+
+/* ═══════════════ ROTATE ═══════════════ */
+@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 20s linear infinite; }
+
+/* ═══════════════ HOLOGRAM FLICKER ═══════════════ */
+@keyframes holo-flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.8; }
+  94% { opacity: 1; }
+  96% { opacity: 0.9; }
+  97% { opacity: 1; }
+}
+.holo-flicker { animation: holo-flicker 5s linear infinite; }
+
+/* ═══════════════ MATRIX CHAR ═══════════════ */
+@keyframes matrix-fall {
+  0% { transform: translateY(-100%); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
